@@ -48,3 +48,11 @@
   --ok:    var(--success);
   --bad:   var(--error);
 }
+
+/* The desk injects its own select styling from app.js. This higher-specificity
+   rule keeps the tier selects on the warm palette without editing app.js. */
+:root .vcard .tier select {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--line);
+}
