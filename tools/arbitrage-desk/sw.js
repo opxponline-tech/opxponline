@@ -1,4 +1,4 @@
-const CACHE_NAME = 'opxp-arbitrage-desk-v3';
+const CACHE_NAME = 'opxp-arbitrage-desk-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -28,8 +28,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Network first, and skip the HTTP cache so a new scan date and new card data
+  // appear on the next load instead of a copy cached for up to ten minutes.
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-store' })
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
