@@ -1,36 +1,44 @@
-/* OPXP token set. Dark only. Single source of truth for site, tool, card pages.
-   Every pair below was measured for WCAG AA on its intended background. */
+/* OPXP token set. Dark only. Single source of truth for the site, the tool, and the card pages.
+   Palette and type now match assessment.opxp.online. Every pair below was measured
+   for WCAG AA on its intended background. */
 
 :root {
   color-scheme: dark;
 
   /* canonical */
-  --bg:      #131110;   /* warm near-black */
-  --surface: #1C1917;
-  --raised:  #292524;
-  --line:    #3A3330;
-  --text:    #F5F3EF;
-  --muted:   #A8A29E;
-  --accent:  #F59E0B;   /* amber, the single interactive color */
-  --accent-ink: #131110;
-  --success: #4ADE80;
-  --warning: #FBBF24;
-  --error:   #F87171;
+  --bg:           #0B0B0C;   /* warm near-black */
+  --surface:      #141416;   /* panel */
+  --raised:       #1D1D1F;   /* raised panel / hover */
+  --line:         #2B2B2E;
+  --text:         #F3EDE2;   /* warm off-white */
+  --muted:        #B9B1A4;
+  --faint:        #8D867A;
+  --accent:       #F2A03D;   /* amber, the single interactive color */
+  --accent-bright:#FFBE6A;
+  --accent-ink:   #0B0B0C;
+  --success:      #5EC98A;
+  --warning:      #F2B84B;
+  --error:        #F07A6A;
 
   /* banners */
-  --warn-bg:   #3B2A0B;
-  --warn-line: #8A5A08;
-  --warn-ink:  #FCD34D;
+  --warn-bg:    #2E2415;
+  --warn-line:  #7A5A1E;
+  --warn-ink:   #FFD79A;
 
-  /* type: Inter everywhere */
-  --font-display: 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  /* type: system stack, matching the assessment page */
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body:    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* shape and layout */
+  --radius:    8px;
+  --radius-lg: 12px;
+  --wrap:      1120px;
 
   /* aliases for the main site */
-  --void:    var(--bg);
-  --slate:   var(--surface);
-  --elevated:var(--raised);
-  --ivory:   #F5F3EF;
+  --void:     var(--bg);
+  --slate:    var(--surface);
+  --elevated: var(--raised);
+  --ivory:    #F3EDE2;
 
   /* aliases for the tool */
   --panel: var(--surface);
