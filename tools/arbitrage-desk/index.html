@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OPXP Arbitrage Desk - Card Fee and Profit Calculator</title>
-<meta name="description" content="Calculate real net profit selling trading cards on eBay, TCGplayer, Vinted, and Misprint. Fee breakdown included.">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="tokens.css">
 <meta name="theme-color" content="var(--accent)">
@@ -40,7 +39,7 @@
   .lines { margin-top:20px; }
   table { width:100%; border-collapse:collapse; font-size:.76rem; }
   th { text-align:left; color:var(--dim); font-weight:500; padding:6px 8px; border-bottom:1px solid var(--line); text-transform:uppercase; letter-spacing:.05em; font-size:.66rem; }
-  td { padding:6px 8px; border-bottom:1px solid #241F1D; vertical-align:top; }
+  td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   td.num { text-align:right; font-family:ui-monospace, Menlo, monospace; white-space:nowrap; }
   .src { color:var(--muted); font-size:.68rem; }
 
@@ -56,6 +55,7 @@
   .install strong { color:var(--text); font-weight:600; }
   .install .note { margin:12px 0 0; font-size:.76rem; color:var(--dim); }
   footer { margin-top:28px; border-top:1px solid var(--line); padding-top:14px; color:var(--dim); font-size:.75rem; }
+  footer a { color:var(--accent); }
   .results { margin-top:12px; }
   .hit { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:8px; cursor:pointer; }
   .hit:hover { border-color:var(--acc); }
@@ -67,12 +67,12 @@
   select, ::picker(select) { color-scheme: dark; }
 
   select {
-    background: var(--bg, #131110);
-    color: var(--ink, #F5F3EF);
+    background: var(--bg, #0B0B0C);
+    color: var(--ink, #F3EDE2);
   }
 
   /* Fallback for engines without customizable select (Firefox, older Safari) */
-  option { background: #1C1917; color: #F5F3EF; }
+  option { background: #141416; color: #F3EDE2; }
 
   @supports (appearance: base-select) {
     select {
@@ -86,24 +86,24 @@
       height: 0;
       border-left: 5px solid transparent;
       border-right: 5px solid transparent;
-      border-top: 6px solid #F59E0B;
+      border-top: 6px solid #F2A03D;
     }
     ::picker(select) {
-      background: #1C1917;
-      color: #F5F3EF;
-      border: 1px solid #3A3330;
+      background: #141416;
+      color: #F3EDE2;
+      border: 1px solid #2B2B2E;
       border-radius: 8px;
       padding: 4px;
     }
     ::picker(select) option {
-      background: #1C1917;
-      color: #F5F3EF;
+      background: #141416;
+      color: #F3EDE2;
       border-radius: 4px;
       padding: 6px 8px;
     }
     ::picker(select) option:checked {
-      background: #292524;
-      color: #F59E0B;
+      background: #1D1D1F;
+      color: #F2A03D;
     }
   }
 </style>
@@ -139,7 +139,8 @@ src="https://www.facebook.com/tr?id=1102672165547316&ev=PageView&noscript=1"
 <div class="wrap">
   <div class="toolnav">
     <a href="/">&larr; OPXP Online</a>
-    <span><a href="/#sell">Sell your collection</a> &nbsp;&middot;&nbsp;
+    <span><a href="https://assessment.opxp.online">Free assessment</a> &nbsp;&middot;&nbsp;
+          <a href="/#sell">Sell your collection</a> &nbsp;&middot;&nbsp;
           <a href="cards/">Card prices</a></span>
   </div>
 
@@ -212,7 +213,7 @@ src="https://www.facebook.com/tr?id=1102672165547316&ev=PageView&noscript=1"
   </section>
   <footer>
     <p><strong>Not financial advice.</strong> Fee schedule: <span id="feeVersion">unknown</span>. Market data is observational history from the last completed scan, not a prediction.</p>
-    <p>Built by OPXP Online.</p>
+    <p>Built by OPXP Online. Have a whole collection? <a href="https://assessment.opxp.online">Get a free photo assessment</a>.</p>
   </footer>
 </div>
 
@@ -221,6 +222,6 @@ src="https://www.facebook.com/tr?id=1102672165547316&ev=PageView&noscript=1"
 <script src="data/latest.js"></script>
 <script src="app.js"></script>
 
-<p style="text-align:center;margin-top:2rem;"><a href="cards/" style="color:#22D3EE;">Browse card prices by set</a></p>
+<p style="text-align:center;margin-top:2rem;"><a href="cards/" style="color:var(--accent);">Browse card prices by set</a></p>
 </body>
 </html>
